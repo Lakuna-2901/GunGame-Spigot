@@ -58,3 +58,16 @@ If problems arise, create an issue or write us on Discord.
 | The Programmers |
 | :---: |
 [![Discord](https://img.shields.io/discord/427472879072968714.svg?style=flat-square&label=discord&colorB=7289da)](https://discord.gg/Ce2aY25) |
+
+---
+
+## Revival port — Paper 1.21.1
+
+This repository is an unofficial revival fork of [tim03we/GunGame-Spigot](https://github.com/tim03we/GunGame-Spigot). The original project is no longer maintained for current servers, so it has been ported to **Paper 1.21.1** (Java 21). All credit for the original plugin goes to its original author(s). The original license and copyright notices are preserved unchanged — see `LICENSE` in this repository (license: GPL-3.0).
+
+Current port version: **1.0-lakuna.2** — see [CHANGELOG.md](CHANGELOG.md) for the port's change history.
+
+What changed in the port:
+- Maven build added (original layout kept); Paper API 1.21.1; Java 21.
+- Kit definitions converted from numeric item IDs to Material names; the water check was modernised.
+- 1.0-lakuna.2: fixed an UnknownFormatConversionException when a chat message contained '%'.
