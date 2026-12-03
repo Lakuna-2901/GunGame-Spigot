@@ -40,6 +40,9 @@ public class ChatListener implements Listener {
     {
         Player player = event.getPlayer();
         String message = event.getMessage();
-        event.setFormat(this.plugin.getConfig().getString("format.chat").replace("{player}", player.getName()).replace("{msg}", message).replace("{level}", Integer.toString(this.plugin.levels.get(player.getName()))));
+        // The substituted name/message are user input: escape % so the
+        // server-side String.format() on this format string cannot throw
+        // UnknownFormatConversionException on messages containing %.
+        event.setFormat(this.plugin.getConfig().getString("format.chat").replace("{player}", player.getName().replace("%", "%%")).replace("{msg}", message.replace("%", "%%")).replace("{level}", Integer.toString(this.plugin.levels.get(player.getName()))));
     }
 }
