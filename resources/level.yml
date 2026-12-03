@@ -4,49 +4,49 @@
 # Important!
 
 # Here you can put your kits right, which are changed after each kill.
-# Important! Sub-IDs are not yet supported.
+# Items are given as Material names (e.g. WOODEN_SWORD); the numeric IDs of the 1.8 original no longer exist.
 L0:
   helmet:
-    id: 0
+    id: AIR
   chestplate:
-    id: 0
+    id: AIR
   leggings:
-    id: 0
+    id: AIR
   boots:
-    id: 0
+    id: AIR
   weapon:
-    id: 271
+    id: WOODEN_AXE
 L1:
   helmet:
-    id: 0
+    id: AIR
   chestplate:
-    id: 0
+    id: AIR
   leggings:
-    id: 0
+    id: AIR
   boots:
-    id: 0
+    id: AIR
   weapon:
-    id: 268
+    id: WOODEN_SWORD
 L2:
   helmet:
-    id: 0
+    id: AIR
   chestplate:
-    id: 299
+    id: LEATHER_CHESTPLATE
   leggings:
-    id: 0
+    id: AIR
   boots:
-    id: 0
+    id: AIR
   weapon:
-    id: 268
+    id: WOODEN_SWORD
 L3:
   helmet:
-    id: 0
+    id: AIR
   chestplate:
-    id: 299
+    id: LEATHER_CHESTPLATE
   leggings:
-    id: 0
+    id: AIR
   boots:
-    id: 0
+    id: AIR
   weapon:
-    id: 268
+    id: WOODEN_SWORD
 ...

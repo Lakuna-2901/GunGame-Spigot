@@ -50,8 +50,8 @@ public class EntityListener implements Listener {
         int y = Math.round((int) player.getLocation().getY());
         int z = Math.round((int) player.getLocation().getZ());
         World level = event.getPlayer().getWorld();
-        int ground = level.getBlockTypeIdAt(x, y, z);
-        if(ground == Material.WATER.getId() || ground == Material.WATER_LILY.getId() || ground == Material.STATIONARY_WATER.getId()) {
+        Material ground = level.getBlockAt(x, y, z).getType();
+        if(ground == Material.WATER || ground == Material.LILY_PAD) {
             EntityDamageEvent cause = player.getLastDamageCause();
             if(cause instanceof EntityDamageByEntityEvent) {
                 Entity damager = ((EntityDamageByEntityEvent) cause).getDamager();

@@ -66,6 +66,16 @@ public class GunGame extends JavaPlugin {
         player.getInventory().clear();
     }
 
+
+    private ItemStack kitItem(FileConfiguration lcfg, String key)
+    {
+        // Since 1.13 item IDs are gone; level.yml now holds Material names
+        // (the 1.8-era numeric IDs of the original config were converted).
+        String name = lcfg.getString(key + ".id");
+        Material material = name == null ? null : Material.matchMaterial(name);
+        return new ItemStack(material == null ? Material.AIR : material);
+    }
+
     public void levelChange(Player player, int level)
     {
         FileConfiguration lcfg = YamlConfiguration.loadConfiguration(new File(getDataFolder() + "/level.yml"));
@@ -76,22 +86,22 @@ public class GunGame extends JavaPlugin {
         //player.setNameTag(String.valueOf(this.getConfig().get("format.nametag")).replace("{player}", player.getName()).replace("{level}", String.valueOf(currLevel)));
         if(this.getConfig().getInt("Maximum-Level") < currLevel) {
             player.sendMessage(this.getConfig().getString("messages.max"));
-            ItemStack helmet = new ItemStack(lcfg.getInt("L" + this.getConfig().getString("Maximum-Level") + ".helmet.id"));
-            ItemStack chestplate = new ItemStack(lcfg.getInt("L" + this.getConfig().getString("Maximum-Level") + ".chestplate.id"));
-            ItemStack leggings = new ItemStack(lcfg.getInt("L" + this.getConfig().getString("Maximum-Level") + ".leggings.id"));
-            ItemStack boots = new ItemStack(lcfg.getInt("L" + this.getConfig().getString("Maximum-Level") + ".boots.id"));
-            ItemStack weapon = new ItemStack(lcfg.getInt("L" + this.getConfig().getString("Maximum-Level") + ".weapon.id"));
+            ItemStack helmet = kitItem(lcfg, "L" + this.getConfig().getString("Maximum-Level") + ".helmet");
+            ItemStack chestplate = kitItem(lcfg, "L" + this.getConfig().getString("Maximum-Level") + ".chestplate");
+            ItemStack leggings = kitItem(lcfg, "L" + this.getConfig().getString("Maximum-Level") + ".leggings");
+            ItemStack boots = kitItem(lcfg, "L" + this.getConfig().getString("Maximum-Level") + ".boots");
+            ItemStack weapon = kitItem(lcfg, "L" + this.getConfig().getString("Maximum-Level") + ".weapon");
             player.getInventory().setHelmet(helmet);
             player.getInventory().setChestplate(chestplate);
             player.getInventory().setLeggings(leggings);
             player.getInventory().setBoots(boots);
             player.getInventory().setItem(0, weapon);
         } else {
-            ItemStack helmet = new ItemStack(lcfg.getInt("L" + currLevel + ".helmet.id"));
-            ItemStack chestplate = new ItemStack(lcfg.getInt("L" + currLevel + ".chestplate.id"));
-            ItemStack leggings = new ItemStack(lcfg.getInt("L" + currLevel + ".leggings.id"));
-            ItemStack boots = new ItemStack(lcfg.getInt("L" + currLevel + ".boots.id"));
-            ItemStack weapon = new ItemStack(lcfg.getInt("L" + currLevel + ".weapon.id"));
+            ItemStack helmet = kitItem(lcfg, "L" + currLevel + ".helmet");
+            ItemStack chestplate = kitItem(lcfg, "L" + currLevel + ".chestplate");
+            ItemStack leggings = kitItem(lcfg, "L" + currLevel + ".leggings");
+            ItemStack boots = kitItem(lcfg, "L" + currLevel + ".boots");
+            ItemStack weapon = kitItem(lcfg, "L" + currLevel + ".weapon");
             player.getInventory().setHelmet(helmet);
             player.getInventory().setChestplate(chestplate);
             player.getInventory().setLeggings(leggings);
